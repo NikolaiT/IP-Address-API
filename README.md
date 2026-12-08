@@ -149,10 +149,10 @@ app.post('/signup', async (req, res) => {
 
 [ipapi.is-node](https://github.com/NikolaiT/ipapi.is-node) packs this into a middleware, `guard()`, with caching and a choice of what to block.
 
-**Find the datacenter traffic in an access log.** A bulk request takes up to 100 addresses; this prints the busiest clients that are servers, with their hosting provider:
+**Find the datacenter traffic in an access log.** A bulk request takes up to 1,000 addresses; this prints the busiest clients that are servers, with their hosting provider:
 
 ```bash
-awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -100 | awk '{print $2}' \
+awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -1000 | awk '{print $2}' \
   | jq -R . | jq -s '{ips: ., key: env.IPAPI_KEY, v: 1}' \
   | curl -s https://api.ipapi.is -H 'Content-Type: application/json' -d @- \
   | jq -r 'to_entries[] | select(.value.is_datacenter?) | "\(.key)\t\(.value.datacenter.datacenter)"'
